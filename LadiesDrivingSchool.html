@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ladies School of Driving | ladiesschoolofdriving.uk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --maroon:#7B1E24;--maroon-d:#56141A;--maroon-l:#A83840;--maroon-pale:#C8585F;
+  --cream:#FAF6F1;--ivory:#F3ECE5;--offwhite:#EDE5DB;
+  --sage:#6B8C74;--gold:#C4965A;
+  --ink:#1C0E0F;--mid:#6B4448;--soft:#AA8488;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --bounce:cubic-bezier(.34,1.56,.64,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:300;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--ivory)}::-webkit-scrollbar-thumb{background:var(--maroon);border-radius:2px}
+
+/* ══ NAV ══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:800;padding:1rem 5%;display:flex;align-items:center;justify-content:space-between;transition:all .4s var(--ease)}
+nav.scrolled{background:rgba(250,246,241,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(123,30,36,.1);padding:.7rem 5%;box-shadow:0 4px 32px rgba(123,30,36,.08)}
+.nav-logo-img{height:52px;object-fit:contain;transition:height .3s}
+nav.scrolled .nav-logo-img{height:42px}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center}
+.nav-links a{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);text-decoration:none;position:relative;padding-bottom:3px;transition:color .25s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--maroon);transition:width .3s var(--ease)}
+.nav-links a:hover{color:var(--maroon)}
+.nav-links a:hover::after{width:100%}
+.nav-book{background:var(--maroon)!important;color:var(--cream)!important;padding:.55rem 1.5rem!important;border-radius:3px!important;letter-spacing:.1em!important;transition:background .2s,transform .2s!important}
+.nav-book::after{display:none!important}
+.nav-book:hover{background:var(--maroon-d)!important;transform:translateY(-2px)!important}
+
+/* ══ ROAD TICKER ══ */
+.road-ticker{height:52px;background:var(--maroon-d);overflow:hidden;position:relative;display:flex;align-items:center}
+.road-ticker::before,.road-ticker::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2}
+.road-ticker::before{left:0;background:linear-gradient(to right,var(--maroon-d),transparent)}
+.road-ticker::after{right:0;background:linear-gradient(to left,var(--maroon-d),transparent)}
+.ticker-track{display:flex;gap:0;white-space:nowrap;animation:tickerMove 28s linear infinite}
+.ticker-item{display:flex;align-items:center;gap:.6rem;padding:0 2.5rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,246,241,.7);font-weight:400}
+.ticker-item svg{flex-shrink:0;opacity:.8}
+.ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══ HERO ══ */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;background:var(--cream)}
+/* hero left panel */
+.hero-left{padding:5rem 4% 4rem 5%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s var(--ease) .3s forwards}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--sage);display:block}
+.hero-h1{font-family:var(--serif);font-size:clamp(3.2rem,4.5vw,5rem);font-weight:300;line-height:1.08;color:var(--ink);margin-bottom:1.5rem;opacity:0;animation:fadeUp .9s var(--ease) .5s forwards}
+.hero-h1 em{font-style:italic;color:var(--maroon);display:block}
+.hero-p{font-size:.98rem;color:var(--mid);line-height:1.9;max-width:420px;margin-bottom:2.5rem;opacity:0;animation:fadeUp .9s var(--ease) .7s forwards}
+.hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s var(--ease) .9s forwards}
+.btn-prim{background:var(--maroon);color:var(--cream);padding:.95rem 2.4rem;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;border-radius:3px;display:inline-block;box-shadow:0 6px 24px rgba(123,30,36,.3);transition:transform .3s var(--bounce),box-shadow .3s,background .2s}
+.btn-prim:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 36px rgba(123,30,36,.4);background:var(--maroon-d)}
+.btn-sec{border:1.5px solid var(--maroon);color:var(--maroon);padding:.95rem 2rem;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;border-radius:3px;display:inline-block;transition:all .3s var(--ease);position:relative;overflow:hidden}
+.btn-sec::before{content:'';position:absolute;inset:0;background:var(--maroon);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease);z-index:-1}
+.btn-sec:hover{color:var(--cream)}
+.btn-sec:hover::before{transform:scaleX(1)}
+/* hero stats */
+.hero-stats{display:flex;gap:0;opacity:0;animation:fadeUp .9s var(--ease) 1.1s forwards;background:rgba(243,236,229,.7);backdrop-filter:blur(12px);border:1px solid rgba(123,30,36,.1);border-radius:6px;overflow:hidden;box-shadow:0 16px 48px rgba(123,30,36,.08)}
+.hstat{padding:1.2rem 1.8rem;text-align:center;position:relative;transition:background .3s}
+.hstat:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;height:60%;width:1px;background:rgba(123,30,36,.15)}
+.hstat:hover{background:rgba(123,30,36,.06)}
+.hstat-n{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--maroon);line-height:1}
+.hstat-l{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:0px}
+
+/* hero right — illustrated scene */
+.hero-right{position:relative;overflow:hidden;background:linear-gradient(160deg,#F3ECE5 0%,#EDE5DB 60%,#E0D4C8 100%)}
+.hero-scene-svg{width:100%;height:100%;min-height:100vh}
+
+/* ══ CAR ROAD ANIMATION ══ */
+.car-road-wrap{position:relative;height:120px;overflow:hidden;background:var(--maroon-d);margin:0}
+.road-lines{position:absolute;top:50%;left:0;width:200%;height:4px;background:repeating-linear-gradient(to right,var(--gold) 0,var(--gold) 40px,transparent 40px,transparent 80px);transform:translateY(-50%);animation:roadLines 1.2s linear infinite}
+@keyframes roadLines{from{transform:translateX(0) translateY(-50%)}to{transform:translateX(-80px) translateY(-50%)}}
+/* The car SVG that rides up on scroll */
+#scroll-car{position:fixed;right:28px;bottom:28px;z-index:600;transition:transform .12s linear;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(123,30,36,.35))}
+
+/* ══ SECTION DIVIDERS ══ */
+.sec-divider{height:6px;background:linear-gradient(90deg,var(--maroon-d),var(--maroon),var(--maroon-pale),var(--gold),var(--maroon-pale),var(--maroon));background-size:400% 100%;animation:gradShift 4s ease infinite}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.sec-divider-light{height:1px;background:linear-gradient(to right,transparent,rgba(123,30,36,.2),transparent);margin:0 5%}
+
+/* ══ SECTION BASE ══ */
+.sec{padding:6rem 5%}
+.sec-label{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.sec-label::after{content:'';width:24px;height:1px;background:var(--sage)}
+.sec-h2{font-family:var(--serif);font-size:clamp(2rem,3.2vw,3rem);font-weight:300;color:var(--ink);line-height:1.2;margin-bottom:.6rem}
+.sec-h2 em{font-style:italic;color:var(--maroon)}
+.sec-sub{font-size:.92rem;color:var(--soft);line-height:1.8;max-width:560px}
+.sec-header{margin-bottom:4rem}
+/* centered header */
+.sec-header-c{text-align:center;margin-bottom:4rem}
+.sec-header-c .sec-label{justify-content:center}
+.sec-header-c .sec-label::before{content:'';width:24px;height:1px;background:var(--sage)}
+.sec-header-c .sec-label::after{content:'';width:24px;height:1px;background:var(--sage)}
+.sec-header-c .sec-sub{margin:0 auto}
+.divider-line{width:48px;height:2px;background:linear-gradient(to right,var(--maroon),var(--maroon-pale));border-radius:2px;margin:.75rem 0}
+.divider-line-c{margin:.75rem auto}
+
+/* ══ WHY SECTION ══ */
+#why{background:#fff}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.why-card{background:var(--cream);border:1px solid var(--ivory);border-radius:8px;padding:2.5rem 2rem;position:relative;overflow:hidden;transition:transform .4s var(--bounce),box-shadow .4s,border-color .3s;cursor:default}
+.why-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--maroon),var(--maroon-pale));transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.why-card:hover{transform:translateY(-8px);box-shadow:0 24px 56px rgba(123,30,36,.12);border-color:rgba(123,30,36,.2)}
+.why-card:hover::before{transform:scaleX(1)}
+.why-icon{width:52px;height:52px;background:linear-gradient(135deg,rgba(123,30,36,.08),rgba(123,30,36,.04));border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;transition:transform .4s var(--bounce)}
+.why-card:hover .why-icon{transform:scale(1.1) rotate(-6deg)}
+.why-card h3{font-family:var(--serif);font-size:1.3rem;font-weight:400;color:var(--ink);margin-bottom:.6rem}
+.why-card p{font-size:.87rem;color:var(--mid);line-height:1.85}
+
+/* ══ UK SIGNS ROW ══ */
+.signs-row{background:var(--ivory);padding:3rem 5%;overflow:hidden}
+.signs-track-wrap{overflow:hidden;position:relative}
+.signs-track-wrap::before,.signs-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2}
+.signs-track-wrap::before{left:0;background:linear-gradient(to right,var(--ivory),transparent)}
+.signs-track-wrap::after{right:0;background:linear-gradient(to left,var(--ivory),transparent)}
+.signs-track{display:flex;gap:3rem;animation:signsScroll 20s linear infinite;width:max-content}
+.sign-item{display:flex;flex-direction:column;align-items:center;gap:.6rem;flex-shrink:0}
+.sign-label{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+@keyframes signsScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══ COURSES ══ */
+#courses{background:var(--cream)}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
+.ccard{background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--ivory);transition:all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);position:relative}
+.ccard:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 30px 50px rgba(123,30,36,.25);border-color:var(--maroon)}
+.ccard:hover .ccard-top svg{transform:scale(1.1);transition:transform 0.3s ease}
+.ccard:hover .ccard-badge{background:var(--gold);color:var(--maroon-d);transform:translateX(5px);transition:all 0.3s ease}
+.ccard:hover .ccard-price{color:var(--maroon-l);text-shadow:0 2px 10px rgba(123,30,36,.2)}
+.ccard-top{height:130px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ccard-top-bg1{background:linear-gradient(135deg,#7B1E24,#A83840)}
+.ccard-top-bg2{background:linear-gradient(135deg,#56141A,#7B1E24)}
+.ccard-top-bg3{background:linear-gradient(135deg,#A83840,#C8585F)}
+.ccard-top-bg4{background:linear-gradient(135deg,#6B4448,#7B1E24)}
+.ccard-top-bg5{background:linear-gradient(135deg,#6B8C74,#4A6B54)}
+.ccard-top-bg6{background:linear-gradient(135deg,#C4965A,#A07840)}
+.ccard-badge{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.18);color:rgba(250,246,241,.9);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border-radius:20px;backdrop-filter:blur(4px);transition:all 0.3s ease}
+.ccard-body{padding:1.75rem}
+.ccard-body h3{font-family:var(--serif);font-size:1.35rem;font-weight:400;color:var(--ink);margin-bottom:.5rem}
+.ccard-body p{font-size:.85rem;color:var(--mid);line-height:1.8;margin-bottom:1.25rem}
+.ccard-price{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--maroon);transition:all 0.3s ease}
+.ccard-price span{font-family:var(--sans);font-size:.72rem;color:var(--soft);font-weight:300;margin-left:3px}
+.featured-ccard{border-color:var(--maroon);box-shadow:0 8px 32px rgba(123,30,36,.12)}
+
+/* ══ PROCESS ══ */
+.process-sec{background:var(--ivory);padding:6rem 5%}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative;margin-top:4rem}
+.process-steps::before{content:'';position:absolute;top:36px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(to right,var(--maroon),var(--maroon-pale));z-index:0}
+.pstep{text-align:center;position:relative;z-index:1}
+.pstep-circle{width:72px;height:72px;background:var(--cream);border:2px solid var(--maroon);border-radius:50%;margin:0 auto 1.25rem;display:flex;align-items:center;justify-content:center;position:relative;transition:all .35s var(--bounce)}
+.pstep:hover .pstep-circle{background:var(--maroon);transform:scale(1.08)}
+.pstep:hover .pstep-circle svg{stroke:white}
+.pstep-circle svg{stroke:var(--maroon);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+.pstep-num{position:absolute;top:-8px;right:-8px;width:24px;height:24px;background:var(--maroon);color:white;border-radius:50%;font-size:.65rem;font-weight:500;display:flex;align-items:center;justify-content:center}
+.pstep h4{font-family:var(--serif);font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:.4rem}
+.pstep p{font-size:.82rem;color:var(--soft);line-height:1.7}
+
+/* ══ TEAM ══ */
+#team{background:#fff}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.icard{background:var(--cream);border-radius:14px;overflow:hidden;border:1px solid var(--ivory);transition:all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);text-align:center}
+.icard:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 30px 45px rgba(123,30,36,.2);border-color:var(--maroon)}
+.icard:hover .icard-top svg{transform:scale(1.05);transition:transform 0.3s ease}
+.icard:hover .icard-role{color:var(--gold);letter-spacing:0.15em;transition:all 0.3s ease}
+.icard:hover .icard-body h3{color:var(--maroon);transition:color 0.3s ease}
+.icard-top{height:190px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.icard-top svg{transition:transform 0.3s ease}
+.icard-bg1{background:linear-gradient(160deg,#F5E8D8,#EDD5BB)}
+.icard-bg2{background:linear-gradient(160deg,#E8D5E5,#D5BFC8)}
+.icard-bg3{background:linear-gradient(160deg,#D8E8E0,#C0D5C8)}
+.icard-body{padding:1.75rem}
+.icard-body h3{font-family:var(--serif);font-size:1.2rem;font-weight:400;color:var(--ink);margin-bottom:4px;transition:color 0.3s ease}
+.icard-role{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);margin-bottom:.8rem;transition:all 0.3s ease}
+.icard-body p{font-size:.84rem;color:var(--mid);line-height:1.8}
+
+/* ══ TESTIMONIALS ══ */
+#testimonials{background:var(--maroon-d);position:relative;overflow:hidden}
+#testimonials::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,88,95,.12),transparent 70%);pointer-events:none}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.tcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:2.5rem;transition:all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);backdrop-filter:blur(4px)}
+.tcard:hover{transform:translateY(-8px) scale(1.01);background:rgba(255,255,255,.15);border-color:var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.tcard:hover .tcard-stars{color:var(--gold);transform:scale(1.05);transition:all 0.3s ease}
+.tcard:hover .tcard-text{color:white;transition:color 0.3s ease}
+.tcard:hover .tcard-dot{transform:scale(1.1);background:linear-gradient(135deg,var(--gold),var(--maroon-pale));transition:all 0.3s ease}
+.tcard-stars{color:#E2C99A;font-size:.85rem;letter-spacing:3px;margin-bottom:1.25rem;transition:all 0.3s ease}
+.tcard-text{font-family:var(--serif);font-size:1.05rem;font-style:italic;color:rgba(250,246,241,.88);line-height:1.85;margin-bottom:1.5rem;font-weight:400;transition:color 0.3s ease}
+.tcard-author{display:flex;align-items:center;gap:.9rem}
+.tcard-dot{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--maroon),var(--maroon-pale));color:white;font-size:.72rem;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:all 0.3s ease}
+.tcard-name{font-size:.84rem;font-weight:500;color:white}
+.tcard-loc{font-size:.74rem;color:rgba(250,246,241,.45)}
+
+/* ══ CTA BAND - CALL US BUTTON HOVER ══ */
+.cta-band{background:var(--cream);padding:5rem 5%;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(123,30,36,.05),transparent 65%);pointer-events:none}
+.cta-band h2{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:300;color:var(--ink);margin-bottom:.75rem}
+.cta-band h2 em{font-style:italic;color:var(--maroon)}
+.cta-band p{font-size:.95rem;color:var(--soft);max-width:480px;margin:0 auto 2.5rem;line-height:1.85}
+.cta-trust{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin-top:2rem}
+.trust-pill{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--mid)}
+.trust-check{width:18px;height:18px;background:var(--maroon);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* Call Us Button Special Hover Effect */
+.cta-band .btn-sec {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 1;
+}
+.cta-band .btn-sec::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+  z-index: -1;
+}
+.cta-band .btn-sec:hover::before {
+  left: 100%;
+}
+.cta-band .btn-sec:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: var(--maroon);
+  color: var(--cream);
+  border-color: var(--maroon);
+  box-shadow: 0 15px 30px rgba(123,30,36,.3);
+}
+
+/* ══ BOOK FORM ══ */
+#book{background:linear-gradient(140deg,var(--maroon-d) 0%,#3A1018 100%);padding:6rem 5%;position:relative;overflow:hidden}
+#book::before{content:'';position:absolute;top:-180px;right:-180px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(196,150,90,.07),transparent 70%);pointer-events:none}
+.book-inner{max-width:720px;margin:0 auto}
+.book-form{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:3rem}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg.full{grid-column:1/-1}
+.fg label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,246,241,.5)}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,.07);border:1px solid rgba(250,246,241,.12);color:var(--cream);padding:.85rem 1.1rem;font-family:var(--sans);font-size:.9rem;font-weight:300;border-radius:4px;outline:none;transition:border-color .3s,background .3s,box-shadow .3s;width:100%}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(250,246,241,.28)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(196,150,90,.6);background:rgba(255,255,255,.11);box-shadow:0 0 0 3px rgba(196,150,90,.08)}
+.fg select option{background:#3A1018;color:var(--cream)}
+.fg textarea{resize:vertical;min-height:100px}
+.btn-submit{background:var(--cream);color:var(--maroon-d);padding:1rem 3rem;border:none;cursor:pointer;font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;border-radius:4px;font-weight:500;box-shadow:0 8px 28px rgba(0,0,0,.25);transition:transform .3s var(--bounce),box-shadow .3s,background .2s}
+.btn-submit:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 44px rgba(0,0,0,.3);background:#F0E8DF}
+
+/* ══ FOOTER ══ */
+footer{background:#1A0A0C;padding:5rem 5% 2rem;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem}
+.foot-logo{height:52px;object-fit:contain;opacity:.88;filter:brightness(0) invert(1);margin-bottom:1rem}
+.foot-tagline{font-size:.85rem;color:rgba(250,246,241,.38);line-height:1.75;max-width:220px}
+.foot-col h4{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,246,241,.3);margin-bottom:1.2rem}
+.foot-col ul{list-style:none}
+.foot-col li{margin-bottom:.55rem}
+.foot-col a{text-decoration:none;font-size:.86rem;color:rgba(250,246,241,.48);transition:color .2s}
+.foot-col a:hover{color:var(--maroon-pale)}
+.foot-col address{font-style:normal}
+.foot-contact-row{display:flex;align-items:center;gap:.55rem;margin-bottom:.6rem;font-size:.86rem;color:rgba(250,246,241,.48)}
+.foot-ic{width:24px;height:24px;border-radius:5px;background:rgba(123,30,36,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.foot-bottom{background:#1A0A0C;padding:1.5rem 5%;border-top:1px solid rgba(250,246,241,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.foot-bottom p,.foot-bottom a{font-size:.74rem;color:rgba(250,246,241,.22);text-decoration:none;transition:color .2s}
+.foot-bottom a:hover{color:var(--maroon-pale)}
+
+/* ══ ANIMATIONS ══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:900px){
+  nav{padding:1rem 4%}.nav-links{display:none}
+  #hero{grid-template-columns:1fr}
+  .hero-right{min-height:50vh}
+  .why-grid,.courses-grid,.team-grid{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr}
+  .process-steps::before{display:none}
+  .book-form{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr 1fr;padding:3rem 4%}
+  .sec{padding:4rem 4%}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <a href="#">
+    <img src="logo.jpeg" alt="Logo" class="nav-logo-img" style="height:60px; width:auto;" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#team">Instructors</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#book" class="nav-book">Book Lesson</a></li>
+  </ul>
+</nav>
+<!-- ══ ROAD TICKER ══ -->
+<div class="road-ticker" style="margin-top:80px">
+  <div class="ticker-track" id="tickerTrack">
+    <div class="ticker-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C99A" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+      DVSA Approved School
+    </div><div class="ticker-dot"></div>
+    <div class="ticker-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C99A" stroke-width="1.8" stroke-linecap="round"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
+      98% First-Time Pass Rate
+    </div><div class="ticker-dot"></div>
+    <div class="ticker-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C99A" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M19 8l2 2-4 4"/></svg>
+      All-Female Instructors
+    </div><div class="ticker-dot"></div>
+    <div class="ticker-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C99A" stroke-width="1.8" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      ladiesschoolofdriving.uk
+    </div><div class="ticker-dot"></div>
+    <div class="ticker-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C99A" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Flexible Lesson Times
+    </div><div class="ticker-dot"></div>
+    <div class="ticker-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C99A" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Covering All UK Regions
+    </div><div class="ticker-dot"></div>
+    <!-- repeat for seamless -->
+    <div class="ticker-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C99A" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+      DVSA Approved School
+    </div><div class="ticker-dot"></div>
+    <div class="ticker-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C99A" stroke-width="1.8" stroke-linecap="round"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
+      98% First-Time Pass Rate
+    </div><div class="ticker-dot"></div>
+    <div class="ticker-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C99A" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+      All-Female Instructors
+    </div><div class="ticker-dot"></div>
+    <div class="ticker-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C99A" stroke-width="1.8" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      ladiesschoolofdriving.uk
+    </div><div class="ticker-dot"></div>
+    <div class="ticker-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C99A" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Flexible Lesson Times
+    </div><div class="ticker-dot"></div>
+    <div class="ticker-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C99A" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Covering All UK Regions
+    </div><div class="ticker-dot"></div>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="eyebrow">UK's Premier Ladies Driving School</div>
+    <h1 class="hero-h1">Drive with<br><em>confidence,</em>drive with us.</h1>
+    <p class="hero-p">A safe, calm, and empowering space to learn to drive — with all-female instructors who truly understand the journey.</p>
+    <div class="hero-btns">
+      <a href="#book" class="btn-prim">Book Your First Lesson</a>
+      <a href="#courses" class="btn-sec">View Courses</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n" data-count="98">0</div><div class="hstat-l">Pass Rate %</div></div>
+      <div class="hstat"><div class="hstat-n" data-count="5000">0</div><div class="hstat-l">Lessons Given</div></div>
+      <div class="hstat"><div class="hstat-n" data-count="12">0</div><div class="hstat-l">Yrs Experience</div></div>
+    </div>
+  </div>
+
+  <!-- HERO RIGHT — illustrated scene -->
+ <div style="display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap;">
+  <img src="car_ladyy.png" alt="Image 1" style="height: 600px; width: auto; object-fit: cover;" />
+</div>
+</section>
+
+<div class="sec-divider"></div>
+
+<!-- ══ UK SIGNS SCROLLING ROW ══ -->
+<div class="signs-row">
+  <div class="signs-track-wrap">
+    <div class="signs-track" id="signsTrack">
+      <!-- Speed 30 -->
+      <div class="sign-item">
+        <svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="white" stroke="#CC2222" stroke-width="6"/><text x="35" y="44" text-anchor="middle" font-family="Arial Black" font-size="26" font-weight="900" fill="#1A1A1A">30</text></svg>
+        <span class="sign-label">Speed 30</span>
+      </div>
+      <!-- Give way -->
+      <div class="sign-item">
+        <svg width="70" height="65" viewBox="0 0 70 65"><polygon points="35,5 68,62 2,62" fill="white" stroke="#CC2222" stroke-width="5"/><polygon points="35,18 62,60 8,60" fill="#CC2222" opacity=".1"/><text x="35" y="48" text-anchor="middle" font-family="Arial Black" font-size="9" font-weight="900" fill="#CC2222">GIVE</text><text x="35" y="58" text-anchor="middle" font-family="Arial Black" font-size="9" font-weight="900" fill="#CC2222">WAY</text></svg>
+        <span class="sign-label">Give Way</span>
+      </div>
+      <!-- No entry -->
+      <div class="sign-item">
+        <svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="#CC2222" stroke="white" stroke-width="3"/><rect x="15" y="30" width="40" height="10" rx="2" fill="white"/></svg>
+        <span class="sign-label">No Entry</span>
+      </div>
+      <!-- Roundabout -->
+      <div class="sign-item">
+        <svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="#003399" stroke="white" stroke-width="3"/><circle cx="35" cy="35" r="14" fill="none" stroke="white" stroke-width="3"/><path d="M29 23 Q35 14 41 23 Q46 35 41 47 Q35 56 29 47 Q24 35 29 23Z" fill="white" opacity=".7"/></svg>
+        <span class="sign-label">Roundabout</span>
+      </div>
+      <!-- School zone -->
+      <div class="sign-item">
+        <svg width="70" height="70" viewBox="0 0 70 70"><rect x="3" y="3" width="64" height="64" rx="6" fill="#FFCC00" stroke="#333" stroke-width="2"/><text x="35" y="24" text-anchor="middle" font-family="Arial Black" font-size="8" font-weight="700" fill="#333">SCHOOL</text><text x="35" y="50" text-anchor="middle" font-family="Arial" font-size="28">🏫</text></svg>
+        <span class="sign-label">School Zone</span>
+      </div>
+      <!-- Motorway -->
+      <div class="sign-item">
+        <svg width="90" height="55" viewBox="0 0 90 55"><rect x="0" y="0" width="90" height="55" rx="6" fill="#003399"/><text x="45" y="26" text-anchor="middle" font-family="Arial Black" font-size="10" font-weight="700" fill="white">MOTORWAY</text><text x="45" y="44" text-anchor="middle" font-family="Arial Black" font-size="18" font-weight="900" fill="white">M1</text></svg>
+        <span class="sign-label">Motorway</span>
+      </div>
+      <!-- Speed 50 -->
+      <div class="sign-item">
+        <svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="white" stroke="#CC2222" stroke-width="6"/><text x="35" y="44" text-anchor="middle" font-family="Arial Black" font-size="26" font-weight="900" fill="#1A1A1A">50</text></svg>
+        <span class="sign-label">Speed 50</span>
+      </div>
+      <!-- Yield -->
+      <div class="sign-item">
+        <svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="white" stroke="#CC2222" stroke-width="5"/><path d="M22 22 L48 22 L35 45Z" fill="#CC2222" opacity=".7"/></svg>
+        <span class="sign-label">Yield</span>
+      </div>
+      <!-- Parking -->
+      <div class="sign-item">
+        <svg width="70" height="70" viewBox="0 0 70 70"><rect x="3" y="3" width="64" height="64" rx="8" fill="#003399"/><text x="35" y="48" text-anchor="middle" font-family="Arial Black" font-size="42" font-weight="900" fill="white">P</text></svg>
+        <span class="sign-label">Parking</span>
+      </div>
+      <!-- Repeat for seamless loop -->
+      <div class="sign-item">
+        <svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="white" stroke="#CC2222" stroke-width="6"/><text x="35" y="44" text-anchor="middle" font-family="Arial Black" font-size="26" font-weight="900" fill="#1A1A1A">30</text></svg>
+        <span class="sign-label">Speed 30</span>
+      </div>
+      <div class="sign-item">
+        <svg width="70" height="65" viewBox="0 0 70 65"><polygon points="35,5 68,62 2,62" fill="white" stroke="#CC2222" stroke-width="5"/><text x="35" y="48" text-anchor="middle" font-family="Arial Black" font-size="9" font-weight="900" fill="#CC2222">GIVE</text><text x="35" y="58" text-anchor="middle" font-family="Arial Black" font-size="9" font-weight="900" fill="#CC2222">WAY</text></svg>
+        <span class="sign-label">Give Way</span>
+      </div>
+      <div class="sign-item">
+        <svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="#CC2222" stroke="white" stroke-width="3"/><rect x="15" y="30" width="40" height="10" rx="2" fill="white"/></svg>
+        <span class="sign-label">No Entry</span>
+      </div>
+      <div class="sign-item">
+        <svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="#003399" stroke="white" stroke-width="3"/><circle cx="35" cy="35" r="14" fill="none" stroke="white" stroke-width="3"/><path d="M29 23 Q35 14 41 23 Q46 35 41 47 Q35 56 29 47 Q24 35 29 23Z" fill="white" opacity=".7"/></svg>
+        <span class="sign-label">Roundabout</span>
+      </div>
+      <div class="sign-item">
+        <svg width="90" height="55" viewBox="0 0 90 55"><rect x="0" y="0" width="90" height="55" rx="6" fill="#003399"/><text x="45" y="26" text-anchor="middle" font-family="Arial Black" font-size="10" font-weight="700" fill="white">MOTORWAY</text><text x="45" y="44" text-anchor="middle" font-family="Arial Black" font-size="18" font-weight="900" fill="white">M1</text></svg>
+        <span class="sign-label">Motorway</span>
+      </div>
+      <div class="sign-item">
+        <svg width="70" height="70" viewBox="0 0 70 70"><rect x="3" y="3" width="64" height="64" rx="8" fill="#003399"/><text x="35" y="48" text-anchor="middle" font-family="Arial Black" font-size="42" font-weight="900" fill="white">P</text></svg>
+        <span class="sign-label">Parking</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WHY US ══ -->
+<section id="why" class="sec" style="background:#fff">
+  <div class="sec-header-c reveal">
+    <div class="sec-label">Why Choose Us</div>
+    <h2 class="sec-h2">Driving tuition built <em>for women,</em> by women</h2>
+    <div class="divider-line divider-line-c"></div>
+    <p class="sec-sub" style="margin-top:.8rem">We understand that learning to drive can feel daunting. Our instructors make it feel like second nature.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal d1">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="#7B1E24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="9" r="4.5"/><path d="M4 24c0-4 3.5-7 8-7s8 3 8 7"/><path d="M20 8.5c1.5.8 2.5 2.3 2.5 4"/><circle cx="22.5" cy="7" r="2" fill="#C8585F" stroke="none"/></svg>
+      </div>
+      <h3>All-Female Instructors</h3>
+      <p>Every instructor is a qualified, DBS-checked woman who creates a calm, judgement-free atmosphere for every learner.</p>
+    </div>
+    <div class="why-card reveal d2">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="#7B1E24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3L4 7.5V14c0 5.25 4.2 9.45 10 11 5.8-1.55 10-5.75 10-11V7.5L14 3Z"/><path d="M9.5 14l3 3 6-6"/></svg>
+      </div>
+      <h3>DVSA Approved</h3>
+      <p>All instructors hold full ADI registration with the DVSA — guaranteeing the highest standard of teaching and safety.</p>
+    </div>
+    <div class="why-card reveal d3">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="#7B1E24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="10"/><path d="M14 8v6.5l4 2"/></svg>
+      </div>
+      <h3>Flexible Scheduling</h3>
+      <p>Mornings, evenings, and weekends available. We fit around your work, family, and lifestyle — not the other way around.</p>
+    </div>
+    <div class="why-card reveal d1">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="#7B1E24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="22" height="10" rx="3"/><path d="M7 12V10a7 7 0 0114 0v2"/><circle cx="9" cy="19.5" r="2.5" fill="#C8585F" stroke="none"/><circle cx="19" cy="19.5" r="2.5" fill="#C8585F" stroke="none"/></svg>
+      </div>
+      <h3>Modern Dual-Control Cars</h3>
+      <p>Our well-maintained, dual-control fleet ensures you always have full control in a safe, comfortable environment.</p>
+    </div>
+    <div class="why-card reveal d2">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="#7B1E24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14h4l3-8 4 16 3-8h4"/></svg>
+      </div>
+      <h3>Tailored to You</h3>
+      <p>No two learners are the same. Lessons are paced entirely around your individual needs, building confidence step by step.</p>
+    </div>
+    <div class="why-card reveal d3">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="#7B1E24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="10" r="7"/><path d="M4 24s2-6 10-6 10 6 10 6"/><path d="M17 7l2 2-4 4"/></svg>
+      </div>
+      <h3>98% Pass Rate</h3>
+      <p>Our proven method consistently delivers above-average first-time pass rates because we never rush your progress.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider-light"></div>
+
+<!-- ══ COURSES ══ -->
+<section id="courses" class="sec" style="background:var(--cream)">
+  <div class="sec-header-c reveal">
+    <div class="sec-label">Our Courses</div>
+    <h2 class="sec-h2">Find the right course <em>for you</em></h2>
+    <div class="divider-line divider-line-c"></div>
+  </div>
+  <div class="courses-grid">
+    <div class="ccard reveal d1">
+      <div class="ccard-top ccard-top-bg1">
+        <svg width="90" height="80" viewBox="0 0 90 80" fill="none">
+          <circle cx="45" cy="22" r="14" fill="#E8C8B8"/>
+          <path d="M38 14 Q45 6 52 14 Q56 22 50 28 Q45 24 40 28 Q34 22 38 14Z" fill="#3A2010"/>
+          <circle cx="45" cy="12" r="8" fill="#4A2A18"/>
+          <ellipse cx="40" cy="22" rx="2" ry="1.5" fill="#3A2010"/>
+          <ellipse cx="50" cy="22" rx="2" ry="1.5" fill="#3A2010"/>
+          <path d="M40 29 Q45 33 50 29" stroke="#9C6050" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M33 40 Q40 36 45 36 Q50 36 57 40 L60 70 L30 70Z" fill="#C85860"/>
+          <path d="M33 52 Q60 52 60 52" stroke="white" stroke-width="2" opacity=".5" stroke-dasharray="4 3"/>
+          <circle cx="35" cy="60" r="5" fill="#1A1010"/>
+          <circle cx="35" cy="60" r="3.5" fill="#2A1818"/>
+          <circle cx="55" cy="60" r="5" fill="#1A1010"/>
+          <circle cx="55" cy="60" r="3.5" fill="#2A1818"/>
+          <circle cx="22" cy="52" r="14" stroke="rgba(255,255,255,.3)" stroke-width="4" fill="none"/>
+          <circle cx="68" cy="52" r="14" stroke="rgba(255,255,255,.3)" stroke-width="4" fill="none"/>
+        </svg>
+        <span class="ccard-badge">Beginner</span>
+      </div>
+      <div class="ccard-body">
+        <h3>Starter Lessons</h3>
+        <p>Perfect for complete beginners. We start from the very basics — controls, manoeuvres, and building confidence from day one.</p>
+        <div class="ccard-price">£38 <span>/ per hour</span></div>
+      </div>
+    </div>
+
+    <div class="ccard featured-ccard reveal d2">
+      <div class="ccard-top ccard-top-bg2">
+        <svg width="90" height="80" viewBox="0 0 90 80" fill="none">
+          <rect x="15" y="20" width="60" height="42" rx="6" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+          <text x="45" y="50" text-anchor="middle" font-family="Georgia" font-size="22" font-weight="700" fill="white" opacity=".9">10</text>
+          <text x="45" y="63" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="400" fill="rgba(255,255,255,.6)" letter-spacing="2">HOURS</text>
+          <circle cx="68" cy="18" r="10" fill="#E2C99A"/>
+          <path d="M64 18l2.5 2.5 5-5" stroke="#7B1E24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="ccard-badge">Most Popular ✦</span>
+      </div>
+      <div class="ccard-body">
+        <h3>10-Hour Block Package</h3>
+        <p>Our best-value package. Ten tailored lessons to bring you from beginner to test-ready at a pace that suits you.</p>
+        <div class="ccard-price">£340 <span>/ 10 hrs · save £40</span></div>
+      </div>
+    </div>
+
+    <div class="ccard reveal d3">
+      <div class="ccard-top ccard-top-bg3">
+        <svg width="90" height="80" viewBox="0 0 90 80" fill="none">
+          <path d="M50 10 L28 44 L44 44 L36 70 L62 36 L46 36Z" fill="rgba(255,255,255,.85)" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+          <circle cx="65" cy="20" r="8" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+          <text x="65" y="24" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,.7)">1 wk</text>
+        </svg>
+        <span class="ccard-badge">Intensive</span>
+      </div>
+      <div class="ccard-body">
+        <h3>Pass in a Week</h3>
+        <p>A focused intensive course for those who want to pass quickly. Includes mock test and full theory support materials.</p>
+        <div class="ccard-price">£595 <span>/ full course</span></div>
+      </div>
+    </div>
+
+    <div class="ccard reveal d1">
+      <div class="ccard-top ccard-top-bg4">
+        <svg width="90" height="80" viewBox="0 0 90 80" fill="none">
+          <path d="M45 20 A22 22 0 0 1 67 42" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M67 42 A22 22 0 0 1 23 42" stroke="rgba(255,255,255,.5)" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M23 42 A22 22 0 0 1 45 20" stroke="rgba(255,255,255,.3)" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <polygon points="44,12 52,20 44,22" fill="rgba(255,255,255,.8)"/>
+          <circle cx="45" cy="42" r="8" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+          <text x="45" y="46" text-anchor="middle" font-family="sans-serif" font-size="7" fill="white" opacity=".8">REFRESH</text>
+        </svg>
+        <span class="ccard-badge">Refresher</span>
+      </div>
+      <div class="ccard-body">
+        <h3>Confidence Course</h3>
+        <p>Already hold a licence? Our refresher programme eases you back behind the wheel with care and patience.</p>
+        <div class="ccard-price">£38 <span>/ per hour</span></div>
+      </div>
+    </div>
+
+    <div class="ccard reveal d2">
+      <div class="ccard-top ccard-top-bg5">
+        <svg width="90" height="80" viewBox="0 0 90 80" fill="none">
+          <rect x="12" y="20" width="66" height="40" rx="5" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+          <text x="45" y="38" text-anchor="middle" font-family="Arial Black" font-size="9" font-weight="700" fill="rgba(255,255,255,.7)">MOTORWAY</text>
+          <text x="45" y="54" text-anchor="middle" font-family="Arial Black" font-size="20" font-weight="900" fill="rgba(255,255,255,.9)">M1</text>
+        </svg>
+        <span class="ccard-badge">Motorway</span>
+      </div>
+      <div class="ccard-body">
+        <h3>Motorway Driving</h3>
+        <p>For newly qualified drivers — build high-speed confidence on the motorway that your test doesn't cover.</p>
+        <div class="ccard-price">£42 <span>/ per hour</span></div>
+      </div>
+    </div>
+
+    <div class="ccard reveal d3">
+      <div class="ccard-top ccard-top-bg6">
+        <svg width="90" height="80" viewBox="0 0 90 80" fill="none">
+          <path d="M45 10 L50 28 L68 28 L54 39 L59 57 L45 46 L31 57 L36 39 L22 28 L40 28Z" fill="rgba(255,255,255,.85)" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+          <text x="45" y="37" text-anchor="middle" font-family="Arial Black" font-size="7" font-weight="700" fill="#A07840">PASS+</text>
+        </svg>
+        <span class="ccard-badge">Pass Plus</span>
+      </div>
+      <div class="ccard-body">
+        <h3>Pass Plus Programme</h3>
+        <p>A 6-hour DVSA-recognised qualification that broadens your skills and may reduce your insurance premium.</p>
+        <div class="ccard-price">£195 <span>/ full programme</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"></div>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="process-sec">
+  <div class="sec-header-c reveal">
+    <div class="sec-label">Your Journey</div>
+    <h2 class="sec-h2">From first lesson to <em>freedom</em></h2>
+    <div class="divider-line divider-line-c"></div>
+  </div>
+  <div class="process-steps">
+    <div class="pstep reveal d1">
+      <div class="pstep-circle">
+        <span class="pstep-num">1</span>
+        <svg width="28" height="28" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.95-.94a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <h4>Get in Touch</h4>
+      <p>Call, email, or fill in our booking form — we'll respond within 24 hours.</p>
+    </div>
+    <div class="pstep reveal d2">
+      <div class="pstep-circle">
+        <span class="pstep-num">2</span>
+        <svg width="28" height="28" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <h4>Book a Lesson</h4>
+      <p>Choose your preferred time, date, and pickup point — completely flexible.</p>
+    </div>
+    <div class="pstep reveal d3">
+      <div class="pstep-circle">
+        <span class="pstep-num">3</span>
+        <svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <h4>Learn & Grow</h4>
+      <p>Your instructor builds a tailored lesson plan and you start gaining confidence from day one.</p>
+    </div>
+    <div class="pstep reveal d4">
+      <div class="pstep-circle">
+        <span class="pstep-num">4</span>
+        <svg width="28" height="28" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h4>Pass & Drive Free</h4>
+      <p>Ace your test and take the wheel — your independence starts right here.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider-light"></div>
+
+<!-- ══ TEAM ══ -->
+<section id="team" class="sec" style="background:#fff">
+  <div class="sec-header-c reveal">
+    <div class="sec-label">Our Instructors</div>
+    <h2 class="sec-h2">Meet the <em>team</em></h2>
+    <div class="divider-line divider-line-c"></div>
+    <p class="sec-sub">Qualified, patient, and passionate about helping women get on the road.</p>
+  </div>
+  <div class="team-grid">
+    <div class="icard reveal d1">
+      <div class="icard-top icard-bg1">
+        <svg width="110" height="150" viewBox="0 0 110 150" fill="none">
+          <ellipse cx="55" cy="145" rx="40" ry="8" fill="#D4B090" opacity=".2"/>
+          <path d="M30 90 Q30 75 55 70 Q80 75 80 90 L85 140 L25 140Z" fill="#7B1E24"/>
+          <path d="M45 73 Q55 68 65 73 L65 85 Q55 80 45 85Z" fill="white" opacity=".8"/>
+          <path d="M55 80 L55 105" stroke="#E2C99A" stroke-width="1.5"/>
+          <rect x="49" y="103" width="12" height="9" rx="2" fill="#E2C99A" opacity=".8"/>
+          <path d="M30 90 Q18 100 20 115 L30 115 Q28 105 35 98Z" fill="#C89880"/>
+          <path d="M80 90 Q92 100 90 115 L80 115 Q82 105 75 98Z" fill="#C89880"/>
+          <ellipse cx="22" cy="120" rx="8" ry="6" fill="#C89880"/>
+          <ellipse cx="88" cy="120" rx="8" ry="6" fill="#C89880"/>
+          <rect x="49" y="56" width="12" height="18" rx="6" fill="#C89880"/>
+          <ellipse cx="55" cy="45" rx="22" ry="24" fill="#C89880"/>
+          <path d="M33 38 Q30 18 55 14 Q80 18 77 38 Q75 50 70 55 Q60 48 55 48 Q50 48 40 55 Q35 50 33 38Z" fill="#5A3020"/>
+          <path d="M33 38 Q36 28 55 25 Q74 28 77 38" fill="#6A3828"/>
+          <circle cx="72" cy="26" r="9" fill="#4A2818"/>
+          <path d="M68 22 Q74 18 78 24 Q80 30 74 32 Q68 30 68 22Z" fill="#5A3020"/>
+          <ellipse cx="47" cy="44" rx="3.5" ry="2.5" fill="#3A2010"/>
+          <ellipse cx="63" cy="44" rx="3.5" ry="2.5" fill="#3A2010"/>
+          <path d="M48 55 Q55 60 62 55" stroke="#9C6050" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="42" cy="52" rx="5" ry="3" fill="#E8A090" opacity=".4"/>
+          <ellipse cx="68" cy="52" rx="5" ry="3" fill="#E8A090" opacity=".4"/>
+          <circle cx="33" cy="46" r="2.5" fill="#E2C99A"/>
+          <circle cx="77" cy="46" r="2.5" fill="#E2C99A"/>
+          <rect x="62" y="92" width="14" height="10" rx="2" fill="white" opacity=".9"/>
+          <text x="69" y="100" text-anchor="middle" font-family="Arial" font-size="5" font-weight="700" fill="#7B1E24">ADI</text>
+        </svg>
+      </div>
+      <div class="icard-body">
+        <h3>Sarah Mitchell</h3>
+        <div class="icard-role">Senior ADI · 14 Years</div>
+        <p>Specialises in anxious learners. Sarah's calm, encouraging approach has helped hundreds of women pass with confidence.</p>
+      </div>
+    </div>
+
+    <div class="icard reveal d2">
+      <div class="icard-top icard-bg2">
+        <svg width="110" height="150" viewBox="0 0 110 150" fill="none">
+          <ellipse cx="55" cy="145" rx="40" ry="8" fill="#C090A0" opacity=".2"/>
+          <path d="M30 90 Q30 75 55 70 Q80 75 80 90 L85 140 L25 140Z" fill="#56141A"/>
+          <path d="M45 73 Q55 68 65 73 L65 85 Q55 80 45 85Z" fill="white" opacity=".8"/>
+          <path d="M55 80 L55 105" stroke="#E2C99A" stroke-width="1.5"/>
+          <rect x="49" y="103" width="12" height="9" rx="2" fill="#E2C99A" opacity=".8"/>
+          <path d="M30 90 Q18 100 20 115 L30 115 Q28 105 35 98Z" fill="#DEB898"/>
+          <path d="M80 90 Q92 100 90 115 L80 115 Q82 105 75 98Z" fill="#DEB898"/>
+          <ellipse cx="22" cy="120" rx="8" ry="6" fill="#DEB898"/>
+          <ellipse cx="88" cy="120" rx="8" ry="6" fill="#DEB898"/>
+          <rect x="49" y="56" width="12" height="18" rx="6" fill="#DEB898"/>
+          <ellipse cx="55" cy="45" rx="22" ry="24" fill="#DEB898"/>
+          <path d="M33 38 Q30 12 55 10 Q80 12 77 38 Q78 55 75 60 L72 55 Q75 40 73 28 Q55 22 37 28 Q35 40 38 55 L35 60 Q32 55 33 38Z" fill="#1A0A0C"/>
+          <path d="M37 28 Q55 18 73 28 Q74 45 70 58 Q62 54 55 54 Q48 54 40 58 Q36 45 37 28Z" fill="#2A1010"/>
+          <path d="M33 38 L30 70" stroke="#1A0A0C" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M77 38 L80 70" stroke="#1A0A0C" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <ellipse cx="47" cy="44" rx="3.5" ry="2.5" fill="#1A0A0C"/>
+          <ellipse cx="63" cy="44" rx="3.5" ry="2.5" fill="#1A0A0C"/>
+          <path d="M48 55 Q55 60 62 55" stroke="#9C6050" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="42" cy="52" rx="5" ry="3" fill="#E8A090" opacity=".35"/>
+          <ellipse cx="68" cy="52" rx="5" ry="3" fill="#E8A090" opacity=".35"/>
+          <rect x="62" y="92" width="14" height="10" rx="2" fill="white" opacity=".9"/>
+          <text x="69" y="100" text-anchor="middle" font-family="Arial" font-size="5" font-weight="700" fill="#7B1E24">ADI</text>
+        </svg>
+      </div>
+      <div class="icard-body">
+        <h3>Priya Sharma</h3>
+        <div class="icard-role">Intensive Specialist · 8 Years</div>
+        <p>Expert in intensive programmes. With a background in psychology, Priya builds confidence efficiently and effectively.</p>
+      </div>
+    </div>
+
+    <div class="icard reveal d3">
+      <div class="icard-top icard-bg3">
+        <svg width="110" height="150" viewBox="0 0 110 150" fill="none">
+          <ellipse cx="55" cy="145" rx="40" ry="8" fill="#80A880" opacity=".2"/>
+          <path d="M30 90 Q30 75 55 70 Q80 75 80 90 L85 140 L25 140Z" fill="#7B1E24"/>
+          <path d="M45 73 Q55 68 65 73 L65 85 Q55 80 45 85Z" fill="white" opacity=".8"/>
+          <path d="M55 80 L55 105" stroke="#E2C99A" stroke-width="1.5"/>
+          <rect x="49" y="103" width="12" height="9" rx="2" fill="#E2C99A" opacity=".8"/>
+          <path d="M30 90 Q18 100 20 115 L30 115 Q28 105 35 98Z" fill="#E8C8A8"/>
+          <path d="M80 90 Q92 100 90 115 L80 115 Q82 105 75 98Z" fill="#E8C8A8"/>
+          <ellipse cx="22" cy="120" rx="8" ry="6" fill="#E8C8A8"/>
+          <ellipse cx="88" cy="120" rx="8" ry="6" fill="#E8C8A8"/>
+          <rect x="49" y="56" width="12" height="18" rx="6" fill="#E8C8A8"/>
+          <ellipse cx="55" cy="45" rx="22" ry="24" fill="#E8C8A8"/>
+          <path d="M33 40 Q28 14 55 10 Q82 14 77 40" fill="#C08030"/>
+          <ellipse cx="30" cy="42" rx="9" ry="12" fill="#C08030"/>
+          <ellipse cx="80" cy="42" rx="9" ry="12" fill="#B07028"/>
+          <ellipse cx="35" cy="30" rx="12" ry="10" fill="#D09040"/>
+          <ellipse cx="55" cy="22" rx="18" ry="10" fill="#C88830"/>
+          <ellipse cx="75" cy="30" rx="12" ry="10" fill="#C08030"/>
+          <ellipse cx="28" cy="52" rx="7" ry="9" fill="#B87020"/>
+          <ellipse cx="82" cy="52" rx="7" ry="9" fill="#B07020"/>
+          <ellipse cx="47" cy="44" rx="3.5" ry="2.5" fill="#3A2010"/>
+          <ellipse cx="63" cy="44" rx="3.5" ry="2.5" fill="#3A2010"/>
+          <path d="M48 55 Q55 60 62 55" stroke="#9C6050" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="42" cy="52" rx="5" ry="3" fill="#E8A090" opacity=".4"/>
+          <ellipse cx="68" cy="52" rx="5" ry="3" fill="#E8A090" opacity=".4"/>
+          <circle cx="47" cy="44" r="7" stroke="#5A4030" stroke-width="1.5" fill="none"/>
+          <circle cx="63" cy="44" r="7" stroke="#5A4030" stroke-width="1.5" fill="none"/>
+          <line x1="54" y1="44" x2="56" y2="44" stroke="#5A4030" stroke-width="1.5"/>
+          <line x1="33" y1="43" x2="40" y2="43" stroke="#5A4030" stroke-width="1.5"/>
+          <line x1="70" y1="43" x2="77" y2="43" stroke="#5A4030" stroke-width="1.5"/>
+          <rect x="62" y="92" width="14" height="10" rx="2" fill="white" opacity=".9"/>
+          <text x="69" y="100" text-anchor="middle" font-family="Arial" font-size="5" font-weight="700" fill="#7B1E24">ADI</text>
+        </svg>
+      </div>
+      <div class="icard-body">
+        <h3>Rachel O'Brien</h3>
+        <div class="icard-role">Motorway & Refresher · 6 Years</div>
+        <p>Passionate about getting nervous drivers back on the road feeling safe, empowered, and truly confident.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"></div>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials" class="sec" style="background:var(--maroon-d);padding-bottom:5rem">
+  <div class="sec-header-c reveal">
+    <div class="sec-label" style="color:rgba(250,246,241,.45)">What Our Learners Say</div>
+    <h2 class="sec-h2" style="color:var(--cream)">Stories from <em style="color:#E2C99A">the road</em></h2>
+    <div class="divider-line divider-line-c" style="background:linear-gradient(to right,#E2C99A,#C4965A)"></div>
+  </div>
+  <div class="tgrid">
+    <div class="tcard reveal d1">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"I failed my test twice with a different school and was ready to give up. After just 8 lessons with Sarah I passed first time. The difference was night and day — I finally felt calm behind the wheel."</p>
+      <div class="tcard-author"><div class="tcard-dot">JW</div><div><div class="tcard-name">Jessica W.</div><div class="tcard-loc">Leeds</div></div></div>
+    </div>
+    <div class="tcard reveal d2">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"As someone with anxiety, I was terrified of learning to drive. Priya made every lesson feel manageable and I never felt judged or rushed. I passed six weeks ago and now drive every day!"</p>
+      <div class="tcard-author"><div class="tcard-dot">AS</div><div><div class="tcard-name">Amara S.</div><div class="tcard-loc">Manchester</div></div></div>
+    </div>
+    <div class="tcard reveal d3">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"I hadn't driven in 11 years after a bad accident. Rachel was incredibly understanding. Three refresher lessons later and I'm back driving confidently. Couldn't recommend this school enough."</p>
+      <div class="tcard-author"><div class="tcard-dot">CT</div><div><div class="tcard-name">Claire T.</div><div class="tcard-loc">Birmingham</div></div></div>
+    </div>
+    <div class="tcard reveal d4">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"The intensive course was brilliant — passed in 5 days! Worth every penny. The team are warm, funny, and incredibly professional. I wish I'd found this school sooner."</p>
+      <div class="tcard-author"><div class="tcard-dot">NK</div><div><div class="tcard-name">Nadia K.</div><div class="tcard-loc">Sheffield</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BAND ══ -->
+<div class="cta-band">
+  <div class="sec-label" style="justify-content:center;margin-bottom:.75rem">Ready to Start?</div>
+  <h2>Your first lesson is <em>waiting for you</em></h2>
+  <p>Join over 5,000 women across the UK who chose confidence, chose freedom, and chose us.</p>
+  <div style="display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap">
+    <a href="#book" class="btn-prim">Book Your First Lesson</a>
+    <a href="tel:+448001234567" class="btn-sec">📞 Call Us Now</a>
+  </div>
+  <div class="cta-trust">
+    <div class="trust-pill"><div class="trust-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>No hidden fees</div>
+    <div class="trust-pill"><div class="trust-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Cancel anytime</div>
+    <div class="trust-pill"><div class="trust-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>DVSA Approved</div>
+    <div class="trust-pill"><div class="trust-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Female instructors</div>
+  </div>
+</div>
+
+<!-- ══ BOOKING FORM ══ -->
+<section id="book">
+  <div class="book-inner">
+    <div class="sec-header-c reveal">
+      <div class="sec-label" style="color:rgba(250,246,241,.45)">Get Started Today</div>
+      <h2 class="sec-h2" style="color:var(--cream)">Book your first <em style="color:#E2C99A">lesson</em></h2>
+      <div class="divider-line divider-line-c" style="background:linear-gradient(to right,#E2C99A,#C4965A)"></div>
+      <p style="font-size:.88rem;color:rgba(250,246,241,.45);margin-top:.6rem">We'll reply within 24 hours to confirm.</p>
+    </div>
+    <form class="book-form reveal" onsubmit="handleSubmit(event)">
+      <div class="fg"><label>First Name</label><input type="text" placeholder="e.g. Sarah" required/></div>
+      <div class="fg"><label>Last Name</label><input type="text" placeholder="e.g. Mitchell" required/></div>
+      <div class="fg"><label>Email Address</label><input type="email" placeholder="you@example.com" required/></div>
+      <div class="fg"><label>Phone Number</label><input type="tel" placeholder="07700 900000"/></div>
+      <div class="fg"><label>Course Interest</label>
+        <select><option value="">Select a course…</option><option>Starter Lessons</option><option>10-Hour Block Package</option><option>Pass in a Week (Intensive)</option><option>Confidence Refresher Course</option><option>Motorway Driving</option><option>Pass Plus Programme</option></select>
+      </div>
+      <div class="fg"><label>Your Area / Postcode</label><input type="text" placeholder="e.g. LS1 or Leeds City"/></div>
+      <div class="fg full"><label>Anything else?</label><textarea placeholder="Any nerves, previous experience, preferred days…"></textarea></div>
+      <div class="fg full" style="text-align:center"><button type="submit" class="btn-submit">Request a Booking →</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+    <div class="foot-col">
+    <img src="logo.jpeg" alt="Logo" style="height:40px; width:auto; margin-bottom:1rem;" />
+    <p class="foot-tagline">Empowering women across the UK to drive with confidence, skill, and freedom.</p>
+  </div>
+  <div class="foot-col">
+    <h4>Courses</h4>
+    <ul>
+      <li><a href="#courses">Starter Lessons</a></li>
+      <li><a href="#courses">Block Package</a></li>
+      <li><a href="#courses">Intensive Course</a></li>
+      <li><a href="#courses">Refresher Lessons</a></li>
+      <li><a href="#courses">Pass Plus</a></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#why">About Us</a></li>
+      <li><a href="#team">Our Instructors</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#book">Contact Us</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <h4>Contact</h4>
+    <address>
+      <div class="foot-contact-row"><div class="foot-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C8585F" stroke-width="1.8" stroke-linecap="round"><path d="M6 5h3l1.5 4-2 1.5c1 2 3 4 5 5l1.5-2L19 15v3a1 1 0 01-1 1C8 18 4 9 5 6a1 1 0 011-1z"/></svg></div>0800 123 4567</div>
+      <div class="foot-contact-row"><div class="foot-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C8585F" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9l9 5 9-5"/></svg></div>hello@ladiesschoolofdriving.uk</div>
+      <div style="margin-top:.5rem;font-size:.78rem;color:rgba(250,246,241,.3)">Mon–Sat · 8am – 7pm</div>
+    </address>
+  </div>
+</footer>
+<div class="foot-bottom">
+  <p>© 2025 ladiesschoolofdriving.uk · All rights reserved</p>
+  <div style="display:flex;gap:1.5rem"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookies</a></div>
+</div>
+
+<!-- ══ FLOATING SCROLL CAR ══ -->
+<div id="scroll-car">
+  <svg width="72" height="44" viewBox="0 0 72 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A83840"/><stop offset="100%" stop-color="#6B1E24"/></linearGradient></defs>
+    <ellipse cx="36" cy="42" rx="30" ry="4" fill="#1A0A0C" opacity=".15"/>
+    <path d="M6 26 Q7 20 14 17 Q24 13 36 12 Q48 13 58 17 Q65 20 66 26 L67 34 L5 34Z" fill="url(#cg)"/>
+    <path d="M18 17 Q26 8 36 7 Q46 8 54 17Z" fill="#8C2028"/>
+    <path d="M20 17 Q28 9 36 8 L36 17Z" fill="#B8D8F0" opacity=".75"/>
+    <path d="M36 8 Q44 9 52 17 L36 17Z" fill="#B8D8F0" opacity=".75"/>
+    <line x1="36" y1="8" x2="36" y2="17" stroke="#5A1A20" stroke-width="1.5"/>
+    <ellipse cx="7" cy="24" rx="3" ry="5" fill="#CC2222" opacity=".8"/>
+    <ellipse cx="65" cy="24" rx="3" ry="5" fill="#FFFBE0" opacity=".9"/>
+    <circle cx="18" cy="34" r="9" fill="#1A1010"/><circle cx="18" cy="34" r="6" fill="#2A1818"/><circle cx="18" cy="34" r="2.5" fill="#C8A0A0"/>
+    <circle cx="54" cy="34" r="9" fill="#1A1010"/><circle cx="54" cy="34" r="6" fill="#2A1818"/><circle cx="54" cy="34" r="2.5" fill="#C8A0A0"/>
+    <rect x="56" y="26" width="10" height="7" rx="1.5" fill="white"/>
+    <text x="61" y="32" text-anchor="middle" font-family="Arial Black" font-size="6" font-weight="900" fill="#CC2222">L</text>
+    <ellipse cx="36" cy="13" rx="5" ry="5.5" fill="#C89880"/>
+    <path d="M32 10 Q36 6 40 10 Q42 14 38 15 Q36 14 34 15 Q30 14 32 10Z" fill="#3A2010"/>
+  </svg>
+</div>
+
+<script>
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+const revObs = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) e.target.classList.add('vis');
+}), { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+const cntObs = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting && !e.target.dataset.done) {
+    e.target.dataset.done = 1;
+    const target = +e.target.dataset.count;
+    const isK = target >= 1000;
+    const dur = 1800, s = performance.now();
+    (function tick(now) {
+      const t = Math.min((now - s) / dur, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(ease * (isK ? target / 1000 : target));
+      e.target.textContent = isK ? val + 'k+' : val + (target > 20 ? '%' : '+');
+      if (t < 1) requestAnimationFrame(tick);
+      else e.target.textContent = isK ? '5,000+' : target + (target > 20 ? '%' : '+');
+    })(s);
+  }
+}), { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => cntObs.observe(el));
+
+const car = document.getElementById('scroll-car');
+car.style.opacity = '0';
+car.style.transition = 'opacity .5s, transform .1s linear';
+
+window.addEventListener('scroll', () => {
+  const scrollPct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+  const maxTravel = window.innerHeight - 120;
+  const carY = window.innerHeight - 80 - (scrollPct * maxTravel);
+  car.style.bottom = 'auto';
+  car.style.top = carY + 'px';
+  car.style.opacity = window.scrollY > 100 ? '1' : '0';
+});
+
+document.querySelectorAll('.why-card, .ccard, .icard, .tcard').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const dx = (e.clientX - r.left - r.width/2) / (r.width/2);
+    const dy = (e.clientY - r.top - r.height/2) / (r.height/2);
+    card.style.transform = `perspective(900px) rotateX(${-dy*5}deg) rotateY(${dx*5}deg) translateY(-6px)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-submit');
+  btn.innerHTML = '✓ Booking Request Sent!';
+  btn.style.background = '#C8D5C9';
+  btn.style.color = '#1C0E0F';
+  btn.disabled = true;
+}
+</script>
+</body>
+</html>
